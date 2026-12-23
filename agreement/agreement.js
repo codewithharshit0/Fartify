@@ -23,7 +23,7 @@ function openModal() {
 }
 modalContent.addEventListener("scroll", checkScrollPosition);
 window.addEventListener("DOMContentLoaded", () => {
-  const hasAccepted = localStorage.getItem(STORAGE_KEY) === "true";
+    const hasAccepted = localStorage.getItem(STORAGE_KEY) === "true";
   if (hasAccepted) {
     window.location.href = NEXT_PAGE;
   } else {
