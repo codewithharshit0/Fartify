@@ -8,7 +8,6 @@
   --bar-h: 84px;
   --top-h: 60px;
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,7 +15,6 @@
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
 }
-
 button,
 a,
 input,
@@ -26,14 +24,12 @@ label,
   -webkit-tap-highlight-color: transparent;
   outline: none;
 }
-
 button:focus-visible,
 input:focus-visible,
 .card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 html, body, .app-shell {
   height: 100%;
   background: var(--bg);
@@ -41,7 +37,6 @@ html, body, .app-shell {
   font-family: system-ui, -apple-system, sans-serif;
   overflow: hidden;
 }
-
 .top-bar {
   position: fixed;
   top: 0;
@@ -56,7 +51,6 @@ html, body, .app-shell {
   z-index: 30;
   border-bottom: 1px solid #222;
 }
-
 .logo-btn {
   width: 38px;
   height: 38px;
@@ -72,7 +66,6 @@ html, body, .app-shell {
   flex-shrink: 0;
   cursor: pointer;
 }
-
 .logo-img {
   width: 100%;
   height: 100%;
@@ -80,12 +73,10 @@ html, body, .app-shell {
   border-radius: 50%;
   display: block;
 }
-
 .brand-title {
   font-weight: 700;
   font-size: 18px;
 }
-
 .top-add-btn {
   margin-left: auto;
   width: 36px;
@@ -103,7 +94,6 @@ html, body, .app-shell {
   flex-shrink: 0;
   cursor: pointer;
 }
-
 .sidebar {
   position: fixed;
   top: var(--top-h);
@@ -116,17 +106,14 @@ html, body, .app-shell {
   transition: transform 0.28s ease;
   z-index: 40;
 }
-
 .sidebar.open {
   transform: translateX(0);
 }
-
 .nav-links {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
 .nav-item {
   text-align: left;
   padding: 12px 14px;
@@ -137,24 +124,20 @@ html, body, .app-shell {
   font-size: 15px;
   cursor: pointer;
 }
-
 .nav-item.active,
 .nav-item:hover {
   background: var(--surface-2);
   color: var(--text);
 }
-
 .backdrop {
   position: fixed;
   inset: var(--top-h) 0 var(--bar-h) 0;
   background: rgba(0, 0, 0, 0.55);
   z-index: 35;
 }
-
 .hidden {
   display: none;
 }
-
 .viewport {
   position: fixed;
   top: var(--top-h);
@@ -162,14 +145,12 @@ html, body, .app-shell {
   right: 0;
   bottom: var(--bar-h);
 }
-
 #page-frame {
   width: 100%;
   height: 100%;
   border: none;
   background: var(--bg);
 }
-
 .now-playing-bar {
   position: fixed;
   left: 0;
@@ -185,14 +166,12 @@ html, body, .app-shell {
   z-index: 50;
   cursor: pointer;
 }
-
 .track-meta {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
 }
-
 .cover-img {
   width: 54px;
   height: 54px;
@@ -200,11 +179,9 @@ html, body, .app-shell {
   object-fit: cover;
   flex-shrink: 0;
 }
-
 .track-text {
   min-width: 0;
 }
-
 .track-title {
   font-size: 14px;
   font-weight: 600;
@@ -212,18 +189,15 @@ html, body, .app-shell {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .track-artist {
   font-size: 12px;
   color: var(--muted);
 }
-
 .bar-controls {
   display: flex;
   gap: 8px;
   flex-shrink: 0;
 }
-
 .icon-btn {
   width: 40px;
   height: 40px;
@@ -238,12 +212,10 @@ html, body, .app-shell {
   flex-shrink: 0;
   cursor: pointer;
 }
-
 .bar-controls .icon-btn {
   width: 36px;
   height: 36px;
 }
-
 .full-player {
   position: fixed;
   inset: 0 0 var(--bar-h) 0;
@@ -259,11 +231,9 @@ html, body, .app-shell {
   z-index: 45;
   overflow-y: auto;
 }
-
 .full-player.open {
   transform: translateY(0);
 }
-
 .full-top {
   width: 100%;
   max-width: 420px;
@@ -273,28 +243,23 @@ html, body, .app-shell {
   font-weight: 600;
   flex-shrink: 0;
 }
-
 #close-full-player {
   background: rgba(255, 255, 255, 0.14);
 }
-
 .full-cover {
   width: min(72vw, 300px);
   aspect-ratio: 1;
   border-radius: 14px;
   object-fit: cover;
 }
-
 .full-title {
   font-size: 22px;
   font-weight: 700;
   text-align: center;
 }
-
 .full-artist {
   color: var(--muted);
 }
-
 .seek-row,
 .volume-row {
   width: min(92vw, 420px);
@@ -302,13 +267,11 @@ html, body, .app-shell {
   align-items: center;
   gap: 10px;
 }
-
 .seek-row input,
 .volume-row input {
   flex: 1;
   accent-color: var(--accent);
 }
-
 .full-controls {
   display: flex;
   align-items: center;
@@ -316,12 +279,10 @@ html, body, .app-shell {
   gap: 14px;
   flex-wrap: nowrap;
 }
-
 #full-play {
   width: 56px;
   height: 56px;
 }
-
 .primary-btn,
 .active-mode {
   background: var(--accent) !important;

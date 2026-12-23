@@ -14,7 +14,6 @@ window.HOT_TRACKS = [
     cover: "https://picsum.photos/seed/fartify-hot2/400/400"
   }
 ];
-
 window.STARTER_TRACKS = [
   {
     id: "track-1",
@@ -22,7 +21,7 @@ window.STARTER_TRACKS = [
     artist: "External Source",
     src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
     cover: "https://picsum.photos/seed/fartify-demo1/400/400"
-  },
+  }, 
   {
     id: "track-2",
     title: "Demo Beat Two",

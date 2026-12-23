@@ -5,18 +5,15 @@ const logoBtn = document.getElementById("logo-btn");
 const topAddBtn = document.getElementById("top-add-song-btn");
 const pageFrame = document.getElementById("page-frame");
 const navItems = [...document.querySelectorAll(".nav-item")];
-
 const bar = document.getElementById("now-playing-bar");
 const fullPlayer = document.getElementById("full-player");
 const closeFullBtn = document.getElementById("close-full-player");
-
 const barCover = document.getElementById("bar-cover");
 const barTitle = document.getElementById("bar-title");
 const barArtist = document.getElementById("bar-artist");
 const fullCover = document.getElementById("full-cover");
 const fullTitle = document.getElementById("full-title");
 const fullArtist = document.getElementById("full-artist");
-
 const barPlay = document.getElementById("bar-play");
 const fullPlay = document.getElementById("full-play");
 const seekBar = document.getElementById("seek-bar");
@@ -26,9 +23,7 @@ const volumeBar = document.getElementById("volume-bar");
 const muteBtn = document.getElementById("mute-btn");
 const shuffleBtn = document.getElementById("shuffle-btn");
 const repeatBtn = document.getElementById("repeat-btn");
-
-const CUSTOM_TRACKS_KEY = "fartify_custom_tracks";
-
+const CUSTOM_TRACKS_KEY ="fartify_custom_tracks";
 const ICONS = {
   play: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,
   pause: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
@@ -37,7 +32,6 @@ const ICONS = {
   volOn: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
   volOff: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
 };
-
 function loadSavedCustomTracks() {
   try {
     const parsed = JSON.parse(localStorage.getItem(CUSTOM_TRACKS_KEY) || "[]");
@@ -46,7 +40,6 @@ function loadSavedCustomTracks() {
     return [];
   }
 }
-
 let queue = [
   ...loadSavedCustomTracks(),
   ...(Array.isArray(window.HOT_TRACKS) ? window.HOT_TRACKS : []),
@@ -55,14 +48,12 @@ let queue = [
 let currentIndex = 0;
 let isShuffle = false;
 let repeatMode = 0;
-
 function formatTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
 }
-
 function toggleSidebar(force) {
   if (!sidebar || !backdrop) return;
   const open = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
@@ -70,20 +61,17 @@ function toggleSidebar(force) {
   sidebar.setAttribute("aria-hidden", String(!open));
   backdrop.classList.toggle("hidden", !open);
 }
-
 function toggleFullPlayer(force) {
   if (!fullPlayer) return;
   const open = typeof force === "boolean" ? force : !fullPlayer.classList.contains("open");
   fullPlayer.classList.toggle("open", open);
   fullPlayer.setAttribute("aria-hidden", String(!open));
 }
-
 function syncPlayLabels() {
   const icon = !audio || audio.paused ? ICONS.play : ICONS.pause;
   if (barPlay) barPlay.innerHTML = icon;
   if (fullPlay) fullPlay.innerHTML = icon;
 }
-
 function applyCover(img, cover, seed = "") {
   if (!img) return;
   if (typeof window.attachCoverFallback === "function") {
@@ -94,28 +82,23 @@ function applyCover(img, cover, seed = "") {
     img.src = cover || "";
   }
 }
-
 function loadTrack(index, autoplay = false) {
   const track = queue[index];
   if (!track || !audio) return;
   currentIndex = index;
-
   audio.src = track.src || "";
   if (barTitle) barTitle.textContent = track.title || "Untitled";
   if (barArtist) barArtist.textContent = track.artist || "Fartify";
   if (fullTitle) fullTitle.textContent = track.title || "Untitled";
   if (fullArtist) fullArtist.textContent = track.artist || "Fartify";
-
   const coverSeed = track.id || track.title || "";
   applyCover(barCover, track.cover, coverSeed);
   applyCover(fullCover, track.cover, coverSeed);
-
   if (autoplay && track.src) {
     audio.play().catch(() => {});
   }
   syncPlayLabels();
 }
-
 function nextTrack() {
   if (!queue.length) return;
   if (isShuffle && queue.length > 1) {
@@ -128,16 +111,14 @@ function nextTrack() {
   }
   loadTrack((currentIndex + 1) % queue.length, true);
 }
-
 function prevTrack() {
   if (!queue.length || !audio) return;
   if (audio.currentTime > 3) {
     audio.currentTime = 0;
     return;
   }
-  loadTrack((currentIndex - 1 + queue.length) % queue.length, true);
+  loadTrack((currentIndex - 1 + queue.length) % queue.length,true);
 }
-
 function togglePlay() {
   if (!audio) return;
   if (!audio.src && queue.length) {
@@ -150,11 +131,9 @@ function togglePlay() {
     audio.pause();
   }
 }
-
 function openHomeAddSongModal() {
   const homeBtn = navItems.find((b) => (b.dataset.page || "").includes("/home/"));
   const homePage = homeBtn?.dataset.page || "./pages/home/index.html";
-
   const tryOpen = (attempts = 6) => {
     const frameWin = pageFrame?.contentWindow;
     if (typeof frameWin?.openAddSongModal === "function") {
@@ -165,7 +144,6 @@ function openHomeAddSongModal() {
       setTimeout(() => tryOpen(attempts - 1), 80);
     }
   };
-
   const currentSrc = pageFrame?.getAttribute("src") || "";
   if (!currentSrc.includes("/home/")) {
     navItems.forEach((b) => b.classList.remove("active"));
@@ -176,14 +154,12 @@ function openHomeAddSongModal() {
     tryOpen(6);
   }
 }
-
 logoBtn?.addEventListener("click", () => toggleSidebar());
 topAddBtn?.addEventListener("click", () => {
   toggleSidebar(false);
   openHomeAddSongModal();
 });
 backdrop?.addEventListener("click", () => toggleSidebar(false));
-
 navItems.forEach((btn) => {
   btn.addEventListener("click", () => {
     navItems.forEach((b) => b.classList.remove("active"));
@@ -192,26 +168,21 @@ navItems.forEach((btn) => {
     toggleSidebar(false);
   });
 });
-
 bar?.addEventListener("click", (e) => {
   if (e.target.closest("button")) return;
   toggleFullPlayer(true);
 });
-
 closeFullBtn?.addEventListener("click", () => toggleFullPlayer(false));
-
 barPlay?.addEventListener("click", togglePlay);
 fullPlay?.addEventListener("click", togglePlay);
 document.getElementById("bar-next")?.addEventListener("click", nextTrack);
 document.getElementById("full-next")?.addEventListener("click", nextTrack);
 document.getElementById("bar-prev")?.addEventListener("click", prevTrack);
 document.getElementById("full-prev")?.addEventListener("click", prevTrack);
-
 shuffleBtn?.addEventListener("click", () => {
   isShuffle = !isShuffle;
   shuffleBtn.classList.toggle("active-mode", isShuffle);
 });
-
 if (repeatBtn) {
   repeatBtn.innerHTML = ICONS.repeat;
   repeatBtn.addEventListener("click", () => {
@@ -220,36 +191,29 @@ if (repeatBtn) {
     repeatBtn.classList.toggle("active-mode", repeatMode !== 0);
   });
 }
-
 if (muteBtn) muteBtn.innerHTML = ICONS.volOn;
-
 volumeBar?.addEventListener("input", () => {
   if (!audio) return;
   audio.volume = Number(volumeBar.value);
   audio.muted = audio.volume === 0;
   if (muteBtn) muteBtn.innerHTML = audio.muted ? ICONS.volOff : ICONS.volOn;
 });
-
 muteBtn?.addEventListener("click", () => {
   if (!audio) return;
   audio.muted = !audio.muted;
   muteBtn.innerHTML = audio.muted ? ICONS.volOff : ICONS.volOn;
 });
-
 audio?.addEventListener("loadedmetadata", () => {
   if (seekBar) seekBar.max = audio.duration || 100;
   if (durationTimeEl) durationTimeEl.textContent = formatTime(audio.duration);
 });
-
 audio?.addEventListener("timeupdate", () => {
   if (seekBar) seekBar.value = audio.currentTime || 0;
   if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
 });
-
 seekBar?.addEventListener("input", () => {
   if (audio) audio.currentTime = Number(seekBar.value);
 });
-
 audio?.addEventListener("play", syncPlayLabels);
 audio?.addEventListener("pause", syncPlayLabels);
 audio?.addEventListener("ended", () => {
@@ -262,7 +226,6 @@ audio?.addEventListener("ended", () => {
     syncPlayLabels();
   }
 });
-
 window.FartifyPlayer = {
   syncCustomTracks(customList) {
     const safeCustom = Array.isArray(customList) ? customList : loadSavedCustomTracks();
@@ -306,7 +269,6 @@ window.FartifyPlayer = {
     }
   }
 };
-
 if (audio && volumeBar) audio.volume = Number(volumeBar.value);
 syncPlayLabels();
 if (queue.length) {
