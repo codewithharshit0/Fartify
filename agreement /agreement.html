@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fartify</title>
+  <link rel="stylesheet" href="agreement.css" />
+</head>
+<body>
+  <div id="welcome-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="logo-badge">f</div>
+        <h2 id="modal-title">Welcome to Fartify!</h2>
+        <p class="subtitle">Before continuing, please take a moment to read the following information.</p>
+      </div>
+      <div class="modal-content">
+        <section>
+          <h3>1. Independent Project</h3>
+          <p>Fartify is an independent personal project created for learning and experimentation. It is not affiliated with, sponsored by, or endorsed by Spotify or any other music streaming platform.</p>
+        </section>
+        <section>
+          <h3>2. Music Ownership</h3>
+          <p>I do not claim ownership of third-party music, artwork, or other copyrighted content. All rights belong to their respective owners. Fartify is intended to use music that is owned, licensed, or otherwise authorized for use.</p>
+        </section>
+        <section>
+          <h3>3. Project Purpose</h3>
+          <p>Fartify is a personal development project and is not intended to imitate, replace, or misrepresent any existing music streaming service.</p>
+        </section>
+        <section>
+          <h3>4. Privacy</h3>
+          <p>Fartify may store certain preferences, such as playlists, locally in your browser. Please avoid entering sensitive personal information.</p>
+        </section>
+        <section>
+          <h3>5. Developer & Contact</h3>
+          <p>Fartify is developed independently. You can find the source code, report issues, or contact the developer through the links provided below.</p>
+          <div class="dev-links">
+            <a href="https://github.com/codewithharshit0" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://x.com/codewitharshit0" target="_blank" rel="noopener noreferrer">X(Formerly Twitter)</a>
+            <a href="mailto:codewithharshit0@gmail.com" target="_blank" rel="noopener noreferrer">E-Mail</a>
+          </div>
+        </section>
+      </div>
+      <hr class="divider" />
+      <div class="modal-footer">
+        <p class="confirm-text">By selecting "Agree &amp; Continue", you confirm that you have read and understood this information.</p>
+        <p id="scroll-hint" class="scroll-hint">Scroll down to the bottom to enable the button</p>
+        <button id="agree-btn" class="agree-btn" disabled>Agree &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+  <script src="agreement.js"></script>
+</body>
+</html>
