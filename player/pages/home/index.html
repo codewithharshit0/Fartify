@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Fartify</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      tap-highlight-color: transparent;
+    }
+    button,
+    input,
+    label,
+    .card {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    .card:focus-visible {
+      outline: 2px solid #1ed760;
+      outline-offset: 2px;
+    }
+    body {
+      background: #0b0b0b;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 16px; }
+    .section { margin-bottom: 24px; }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+    .empty-msg {
+      color: #b3b3b3;
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+    .card {
+      background: #141414;
+      border: 1px solid #242424;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #1ed760; }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .artist { font-size: 12px; color: #b3b3b3; margin-top: 2px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #161616;
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-top h2 { font-size: 18px; }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #282828;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .field label { font-size: 12px; color: #b3b3b3; }
+    .field input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #303030;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 14px;
+    }
+    .field input:focus { outline: none; border-color: #1ed760; }
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .secondary-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #383838;
+      background: #222;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .secondary-btn:hover { border-color: #1ed760; }
+    .file-name {
+      font-size: 12px;
+      color: #b3b3b3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 999px;
+      background: #1ed760;
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 12px;
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Home</h1>
+
+  <section class="section">
+    <h2 class="section-title">Today's Hot</h2>
+    <div id="hot-tracks-grid" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Your Songs</h2>
+    <div id="custom-tracks-grid" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Featured</h2>
+    <div id="starter-tracks-grid" class="grid"></div>
+  </section>
+
+  <div id="add-song-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>Add Song</h2>
+        <button id="close-add-song" class="close-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="add-song-form">
+        <div class="field">
+          <label for="song-title">Song Title *</label>
+          <input id="song-title" type="text" required placeholder="e.g. Midnight Drive" />
+        </div>
+        <div class="field">
+          <label for="song-artist">Artist</label>
+          <input id="song-artist" type="text" placeholder="e.g. Custom Track" />
+        </div>
+        <div class="field">
+          <label for="song-src">Audio URL (MP3 / OGG / WAV) *</label>
+          <input id="song-src" type="url" required placeholder="https://example.com/song.mp3" />
+          <input id="song-file-input" type="file" accept="audio/*" hidden />
+        </div>
+        <div class="field">
+          <label for="song-cover">Cover Image URL (optional)</label>
+          <input id="song-cover" type="url" placeholder="https://example.com/cover.jpg" />
+        </div>
+        <div class="file-row">
+            <button id="choose-file-btn" class="secondary-btn" type="button">Choose from files</button>
+            <span id="chosen-file-name" class="file-name">No file selected</span>
+          </div>
+        <div id="form-error" class="error-msg"></div>
+        <button type="submit" class="submit-btn">Add & Play</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./home.js"></script>
+</body>
+</html>

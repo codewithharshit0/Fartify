@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fartify</title>
+  <script>
+    if (localStorage.getItem("fartify_terms_accepted") === "true") {
+      window.location.replace("./player/index.html");
+    } else {
+      window.location.replace("./agreement/agreement.html");
+    }
+  </script>
+</head>
+<body></body>
+</html>

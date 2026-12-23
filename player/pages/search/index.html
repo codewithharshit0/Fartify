@@ -1,14 +1,42 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — Fartify</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b0b;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 12px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: 1px solid #2c2c2c;
+      background: #181818;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .note {
+      background: #141414;
+      border: 1px dashed #2e2e2e;
+      border-radius: 10px;
+      padding: 18px;
+      color: #b3b3b3;
+      font-size: 14px;
+    }
+  </style>
 </head>
-
 <body>
-  
+  <h1>Search</h1>
+  <input id="search-input" type="search" placeholder="Search songs, artists... (UI placeholder)" />
+  <div class="note">Search filtering is coming soon.</div>
+  <script src="./search.js"></script>
 </body>
-
 </html>

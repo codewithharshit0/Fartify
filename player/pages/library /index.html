@@ -1,14 +1,45 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Library — Fartify</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b0b;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 12px; }
+    .upload-btn {
+      display: inline-block;
+      background: #1ed760;
+      color: #000;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    input[type="file"] { display: none; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      background: #141414;
+      border: 1px solid #242424;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+  </style>
 </head>
-
 <body>
-  
+  <h1>Your Library</h1>
+  <label class="upload-btn" for="upload-input">Upload Audio Files</label>
+  <input id="upload-input" type="file" accept="audio/*" multiple />
+  <div id="uploaded-list" class="list"></div>
+  <script src="./library.js"></script>
 </body>
-
 </html>

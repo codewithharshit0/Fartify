@@ -1,14 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
-  <link rel="shortcut icon" href="../favicon.png" type="image/x-icon" />
-  <title></title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fartify</title>
+  <script>
+    if (localStorage.getItem("fartify_terms_accepted") !== "true") {
+      window.location.replace("../agreement/agreement.html");
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  Welcome to Fartify
+  <div class="app-shell">
+    <header class="top-bar">
+      <button id="logo-btn" class="logo-btn" type="button" aria-label="Toggle sidebar">f</button>
+      <span class="brand-title">Fartify</span>
+      <button id="top-add-song-btn" class="top-add-btn" type="button" aria-label="Add song">+</button>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-hidden="true">
+      <nav class="nav-links">
+        <button class="nav-item active" type="button" data-page="./pages/home/index.html">Home</button>
+        <button class="nav-item" type="button" data-page="./pages/search/index.html">Search</button>
+        <button class="nav-item" type="button" data-page="./pages/library/index.html">Your Library</button>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop hidden"></div>
+
+    <main class="viewport">
+      <iframe id="page-frame" src="./pages/home/index.html" title="Fartify view"></iframe>
+    </main>
+
+    <footer id="now-playing-bar" class="now-playing-bar">
+      <div class="track-meta">
+        <img id="bar-cover" class="cover-img" alt="Cover art" />
+        <div class="track-text">
+          <div id="bar-title" class="track-title">No track selected</div>
+          <div id="bar-artist" class="track-artist">Fartify</div>
+        </div>
+      </div>
+      <div class="bar-controls">
+        <button id="bar-prev" class="icon-btn" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="bar-play" class="icon-btn" type="button" aria-label="Play or pause"></button>
+        <button id="bar-next" class="icon-btn" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <section id="full-player" class="full-player" aria-hidden="true">
+      <div class="full-top">
+        <button id="close-full-player" class="icon-btn" type="button" aria-label="Close player">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <span>Now Playing</span>
+        <span style="width:40px;"></span>
+      </div>
+
+      <img id="full-cover" class="full-cover" alt="Album cover" />
+      <div id="full-title" class="full-title">No track selected</div>
+      <div id="full-artist" class="full-artist">Fartify</div>
+
+      <div class="seek-row">
+        <span id="current-time">0:00</span>
+        <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" />
+        <span id="duration-time">0:00</span>
+      </div>
+
+      <div class="full-controls">
+        <button id="shuffle-btn" class="icon-btn" type="button" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+        </button>
+        <button id="full-prev" class="icon-btn" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="full-play" class="icon-btn primary-btn" type="button" aria-label="Play or pause"></button>
+        <button id="full-next" class="icon-btn" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button id="repeat-btn" class="icon-btn" type="button" aria-label="Repeat"></button>
+      </div>
+
+      <div class="volume-row">
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute or unmute"></button>
+        <input id="volume-bar" type="range" min="0" max="1" value="0.8" step="0.01" />
+      </div>
+    </section>
+  </div>
+
+  <audio id="audio-engine" preload="metadata"></audio>
+  <script src="./media-fallback.js"></script>
+  <script src="./data.js"></script>
+  <script src="./script.js"></script>
 </body>
-  <script src="script.js"></script>
 </html>
