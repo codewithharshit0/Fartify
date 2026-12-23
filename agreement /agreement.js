@@ -3,7 +3,7 @@ const modalContent = document.querySelector(".modal-content");
 const agreeBtn = document.getElementById("agree-btn");
 const scrollHint = document.getElementById("scroll-hint");
 const STORAGE_KEY = "fartify_terms_accepted";
-const NEXT_PAGE = "../index.html";
+const NEXT_PAGE = "../player/index.html";
 function unlockAgreeButton() {
   agreeBtn.disabled = false;
   if (scrollHint) scrollHint.classList.add("hidden");
