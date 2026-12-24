@@ -39,6 +39,8 @@
         </div>
       </div>
       <div class="bar-controls">
+        <button id="bar-add-to" class="icon-btn" type="button" aria-label="Add current song to Liked Songs or playlist">+</button>
+        <button id="bar-like" class="icon-btn" type="button" aria-label="Like track" aria-pressed="false">♡</button>
         <button id="bar-prev" class="icon-btn" type="button" aria-label="Previous">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
         </button>
@@ -56,10 +58,13 @@
           </svg>
         </button>
         <span>Now Playing</span>
-        <span style="width:40px;"></span>
+        <button id="full-add-to" class="icon-btn" type="button" aria-label="Add current song to Liked Songs or playlist">+</button>
       </div>
       <img id="full-cover" class="full-cover" alt="Album cover" />
-      <div id="full-title" class="full-title">No track selected</div>
+      <div class="full-title-row">
+        <div id="full-title" class="full-title">No track selected</div>
+        <button id="full-like" class="icon-btn" type="button" aria-label="Like track" aria-pressed="false">♡</button>
+      </div>
       <div id="full-artist" class="full-artist">Fartify</div>
       <div class="seek-row">
         <span id="current-time">0:00</span>

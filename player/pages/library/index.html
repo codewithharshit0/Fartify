@@ -5,42 +5,495 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Your Library — Fartify</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0b0b;
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 16px;
+    :root {
+      --bg: #0b0b0b;
+      --surface: #141414;
+      --surface-2: #1e1e1e;
+      --border: #262626;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #1ed760;
+      --danger: #ff5c5c;
     }
-    h1 { font-size: 22px; margin-bottom: 12px; }
-    .upload-btn {
-      display: inline-block;
-      background: #1ed760;
-      color: #000;
-      font-weight: 700;
-      padding: 10px 16px;
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      tap-highlight-color: transparent;
+    }
+
+    html,
+    body,
+    button,
+    input,
+    label,
+    a,
+    .btn,
+    .chip,
+    .track-row,
+    .playlist-card,
+    .icon-action,
+    .pl-choice,
+    .close-btn,
+    .submit-btn,
+    .pl-del,
+    .modal-backdrop {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      outline: none;
+    }
+
+    input[type="text"],
+    input[type="file"] {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    button:focus,
+    button:active,
+    input:focus,
+    input:active,
+    .track-row:focus,
+    .track-row:active,
+    .playlist-card:focus,
+    .playlist-card:active {
+      outline: none;
+      box-shadow: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    .track-row:focus-visible,
+    .playlist-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px 16px 32px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stats {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      padding: 8px 13px;
       border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 14px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn.danger {
+      color: var(--danger);
+      border-color: rgba(255, 92, 92, 0.35);
+    }
+
+    .status-msg {
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
-    input[type="file"] { display: none; }
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .item {
-      background: #141414;
-      border: 1px solid #242424;
-      border-radius: 8px;
-      padding: 10px 12px;
+
+    .playlist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .playlist-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .playlist-card.active {
+      border-color: var(--accent);
+      background: rgba(30, 215, 96, 0.12);
+    }
+
+    .pl-name {
       font-size: 14px;
+      font-weight: 700;
+      padding-right: 22px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pl-del {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .pl-del:hover {
+      color: var(--danger);
+      background: rgba(255, 92, 92, 0.12);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .track-row:hover {
+      background: var(--surface-2);
+      border-color: #363636;
+    }
+
+    .track-row img {
+      width: 50px;
+      height: 50px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #1c1c1c;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-action.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 32px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #161616;
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h2 {
+      font-size: 17px;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #282828;
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #303030;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .pl-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .pl-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pl-choice.added {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(30, 215, 96, 0.12);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
     }
   </style>
-  <link rel="icon" type="image/png" href="../../../favicon.png">
 </head>
 <body>
-  <h1>Your Library</h1>
-  <label class="upload-btn" for="upload-input">Upload Audio Files</label>
-  <input id="upload-input" type="file" accept="audio/*" multiple />
-  <div id="uploaded-list" class="list"></div>
+  <div class="header-row">
+    <h1>Your Library</h1>
+    <div id="library-stats" class="stats">0 liked · 0 playlists</div>
+  </div>
+
+  <div class="actions-row">
+    <button id="lib-add-btn" class="btn primary" type="button">+ Add Song</button>
+    <button id="lib-new-playlist-btn" class="btn" type="button">+ New Playlist</button>
+    <button id="lib-export-btn" class="btn" type="button">Export JSON</button>
+    <button id="lib-import-btn" class="btn" type="button">Import JSON</button>
+    <button id="lib-clear-btn" class="btn danger" type="button">Clear Custom</button>
+    <input id="lib-import-input" type="file" accept="application/json,.json" hidden />
+  </div>
+
+  <div id="lib-status" class="status-msg"></div>
+
+  <div class="filters" role="tablist" aria-label="Library filters">
+    <button class="chip active" type="button" data-filter="all">All</button>
+    <button class="chip" type="button" data-filter="liked">Liked Songs</button>
+    <button class="chip" type="button" data-filter="playlists">Playlists</button>
+    <button class="chip" type="button" data-filter="custom">Your Songs</button>
+  </div>
+
+  <div id="playlist-grid" class="playlist-grid" style="display:none;"></div>
+  <div id="library-list" class="list"></div>
+
+  <div id="new-playlist-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>New Playlist</h2>
+        <button id="close-new-playlist" class="close-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="new-playlist-form">
+        <input
+          id="playlist-name-input"
+          class="field-input"
+          type="text"
+          maxlength="40"
+          required
+          placeholder="e.g. Late Night Vibes"
+        />
+        <button class="submit-btn" type="submit">Create Playlist</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="assign-playlist-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>Add Song To</h2>
+        <button id="close-assign-playlist" class="close-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="assign-liked-row" style="margin-bottom:10px;"></div>
+      <div id="assign-playlist-list" class="pl-choice-list"></div>
+      <button id="quick-create-from-assign" class="btn" type="button" style="width:100%;">
+        + Create New Playlist
+      </button>
+    </div>
+  </div>
+
   <script src="./library.js"></script>
 </body>
 </html>

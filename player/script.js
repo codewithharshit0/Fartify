@@ -14,6 +14,10 @@ const barArtist = document.getElementById("bar-artist");
 const fullCover = document.getElementById("full-cover");
 const fullTitle = document.getElementById("full-title");
 const fullArtist = document.getElementById("full-artist");
+const barAddTo = document.getElementById("bar-add-to");
+const fullAddTo = document.getElementById("full-add-to");
+const barLike = document.getElementById("bar-like");
+const fullLike = document.getElementById("full-like");
 const barPlay = document.getElementById("bar-play");
 const fullPlay = document.getElementById("full-play");
 const seekBar = document.getElementById("seek-bar");
@@ -23,7 +27,10 @@ const volumeBar = document.getElementById("volume-bar");
 const muteBtn = document.getElementById("mute-btn");
 const shuffleBtn = document.getElementById("shuffle-btn");
 const repeatBtn = document.getElementById("repeat-btn");
-const CUSTOM_TRACKS_KEY ="fartify_custom_tracks";
+
+const CUSTOM_TRACKS_KEY = "fartify_custom_tracks";
+const LIKED_TRACKS_KEY = "fartify_liked_tracks";
+
 const ICONS = {
   play: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,
   pause: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
@@ -32,6 +39,7 @@ const ICONS = {
   volOn: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
   volOff: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
 };
+
 function loadSavedCustomTracks() {
   try {
     const parsed = JSON.parse(localStorage.getItem(CUSTOM_TRACKS_KEY) || "[]");
@@ -40,6 +48,23 @@ function loadSavedCustomTracks() {
     return [];
   }
 }
+
+function getLikedTrackIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LIKED_TRACKS_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function syncLibraryFrame() {
+  const frameWin = pageFrame?.contentWindow;
+  if (typeof frameWin?.renderLibrary === "function") {
+    frameWin.renderLibrary();
+  }
+}
+
 let queue = [
   ...loadSavedCustomTracks(),
   ...(Array.isArray(window.HOT_TRACKS) ? window.HOT_TRACKS : []),
@@ -48,12 +73,14 @@ let queue = [
 let currentIndex = 0;
 let isShuffle = false;
 let repeatMode = 0;
+
 function formatTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
 }
+
 function toggleSidebar(force) {
   if (!sidebar || !backdrop) return;
   const open = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
@@ -61,17 +88,82 @@ function toggleSidebar(force) {
   sidebar.setAttribute("aria-hidden", String(!open));
   backdrop.classList.toggle("hidden", !open);
 }
+
 function toggleFullPlayer(force) {
   if (!fullPlayer) return;
   const open = typeof force === "boolean" ? force : !fullPlayer.classList.contains("open");
   fullPlayer.classList.toggle("open", open);
   fullPlayer.setAttribute("aria-hidden", String(!open));
 }
+
 function syncPlayLabels() {
   const icon = !audio || audio.paused ? ICONS.play : ICONS.pause;
   if (barPlay) barPlay.innerHTML = icon;
   if (fullPlay) fullPlay.innerHTML = icon;
 }
+
+function syncLikeButtons() {
+  const track = queue[currentIndex];
+  const isLiked = Boolean(track?.id && getLikedTrackIds().includes(track.id));
+  [barLike, fullLike].forEach((btn) => {
+    if (!btn) return;
+    btn.textContent = isLiked ? "♥" : "♡";
+    btn.classList.toggle("liked", isLiked);
+    btn.setAttribute("aria-pressed", String(isLiked));
+  });
+}
+
+function toggleCurrentTrackLike() {
+  const track = queue[currentIndex];
+  if (!track?.id) return;
+
+  const liked = new Set(getLikedTrackIds());
+  if (liked.has(track.id)) {
+    liked.delete(track.id);
+  } else {
+    liked.add(track.id);
+  }
+
+  try {
+    localStorage.setItem(LIKED_TRACKS_KEY, JSON.stringify([...liked]));
+  } catch {}
+
+  syncLikeButtons();
+  syncLibraryFrame();
+}
+
+function openCurrentTrackInLibraryModal() {
+  const track = queue[currentIndex];
+  if (!track?.id) return;
+
+  toggleSidebar(false);
+  toggleFullPlayer(false);
+
+  const libBtn = navItems.find((b) => (b.dataset.page || "").includes("/library/"));
+  const libPage = libBtn?.dataset.page || "./pages/library/index.html";
+
+  const tryOpen = (attempts = 8) => {
+    const frameWin = pageFrame?.contentWindow;
+    if (typeof frameWin?.openAssignPlaylistModal === "function") {
+      frameWin.openAssignPlaylistModal(track.id);
+      return;
+    }
+    if (attempts > 0) {
+      setTimeout(() => tryOpen(attempts - 1), 80);
+    }
+  };
+
+  const currentSrc = pageFrame?.getAttribute("src") || "";
+  if (!currentSrc.includes("/library/")) {
+    navItems.forEach((b) => b.classList.remove("active"));
+    if (libBtn) libBtn.classList.add("active");
+    pageFrame.addEventListener("load", () => tryOpen(8), { once: true });
+    pageFrame.src = libPage;
+  } else {
+    tryOpen(8);
+  }
+}
+
 function applyCover(img, cover, seed = "") {
   if (!img) return;
   if (typeof window.attachCoverFallback === "function") {
@@ -82,6 +174,7 @@ function applyCover(img, cover, seed = "") {
     img.src = cover || "";
   }
 }
+
 function loadTrack(index, autoplay = false) {
   const track = queue[index];
   if (!track || !audio) return;
@@ -98,7 +191,9 @@ function loadTrack(index, autoplay = false) {
     audio.play().catch(() => {});
   }
   syncPlayLabels();
+  syncLikeButtons();
 }
+
 function nextTrack() {
   if (!queue.length) return;
   if (isShuffle && queue.length > 1) {
@@ -111,14 +206,16 @@ function nextTrack() {
   }
   loadTrack((currentIndex + 1) % queue.length, true);
 }
+
 function prevTrack() {
   if (!queue.length || !audio) return;
   if (audio.currentTime > 3) {
     audio.currentTime = 0;
     return;
   }
-  loadTrack((currentIndex - 1 + queue.length) % queue.length,true);
+  loadTrack((currentIndex - 1 + queue.length) % queue.length, true);
 }
+
 function togglePlay() {
   if (!audio) return;
   if (!audio.src && queue.length) {
@@ -131,6 +228,7 @@ function togglePlay() {
     audio.pause();
   }
 }
+
 function openHomeAddSongModal() {
   const homeBtn = navItems.find((b) => (b.dataset.page || "").includes("/home/"));
   const homePage = homeBtn?.dataset.page || "./pages/home/index.html";
@@ -154,6 +252,7 @@ function openHomeAddSongModal() {
     tryOpen(6);
   }
 }
+
 logoBtn?.addEventListener("click", () => toggleSidebar());
 topAddBtn?.addEventListener("click", () => {
   toggleSidebar(false);
@@ -173,6 +272,16 @@ bar?.addEventListener("click", (e) => {
   toggleFullPlayer(true);
 });
 closeFullBtn?.addEventListener("click", () => toggleFullPlayer(false));
+barAddTo?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  openCurrentTrackInLibraryModal();
+});
+fullAddTo?.addEventListener("click", openCurrentTrackInLibraryModal);
+barLike?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleCurrentTrackLike();
+});
+fullLike?.addEventListener("click", toggleCurrentTrackLike);
 barPlay?.addEventListener("click", togglePlay);
 fullPlay?.addEventListener("click", togglePlay);
 document.getElementById("bar-next")?.addEventListener("click", nextTrack);
@@ -226,7 +335,15 @@ audio?.addEventListener("ended", () => {
     syncPlayLabels();
   }
 });
+
+window.addEventListener("storage", (e) => {
+  if (e.key === LIKED_TRACKS_KEY) {
+    syncLikeButtons();
+  }
+});
+
 window.FartifyPlayer = {
+  syncLikes: syncLikeButtons,
   syncCustomTracks(customList) {
     const safeCustom = Array.isArray(customList) ? customList : loadSavedCustomTracks();
     const currentTrack = queue[currentIndex];
@@ -243,6 +360,7 @@ window.FartifyPlayer = {
       const idx = queue.findIndex((t) => t.id === currentTrack.id);
       currentIndex = idx >= 0 ? idx : 0;
     }
+    syncLikeButtons();
   },
   playTrackObject(track) {
     if (!track) return;
@@ -269,8 +387,10 @@ window.FartifyPlayer = {
     }
   }
 };
+
 if (audio && volumeBar) audio.volume = Number(volumeBar.value);
 syncPlayLabels();
+syncLikeButtons();
 if (queue.length) {
   loadTrack(0, false);
 } else {
