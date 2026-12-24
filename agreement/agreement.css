@@ -11,7 +11,18 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+button,
+a,
+input,
+label,
+.card,
+.now-playing-bar {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
 body {
   background-color: var(--bg-dark);
