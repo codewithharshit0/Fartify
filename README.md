@@ -35,7 +35,7 @@ git clone https://github.com/codewithharshit0/Fartify.git
 **2. Navigate to the project directory**
 
 ```bash
-cd Spotify-Clone
+cd Fartify
 ```
 
 **3. Open the application**
