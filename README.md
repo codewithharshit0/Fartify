@@ -29,7 +29,7 @@ To run Fartify locally:
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/codewithharshit0/Spotify-Clone.git
+git clone https://github.com/codewithharshit0/Fartify.git
 ```
 
 **2. Navigate to the project directory**
